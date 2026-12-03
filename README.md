@@ -106,3 +106,7 @@ Generations use your Spritefy credits, the same as in the app. If there are not 
 - MCP docs: https://spritefy.com/mcp
 - Terms: https://spritefy.com/terms
 - Privacy: https://spritefy.com/privacy-policy
+
+## License
+
+The config and docs in this repository are under the [MIT license](LICENSE). The Spritefy service is covered by the [Spritefy terms](https://spritefy.com/terms). The Spritefy name, logo and the example images in `docs/` are not part of the license.
