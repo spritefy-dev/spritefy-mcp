@@ -78,6 +78,24 @@ Any client that supports a remote HTTP MCP server can connect, as long as it can
 
 The server also has tools for projects, palettes and the asset library. Your client lists all of them after you connect.
 
+## Prompts
+
+Clients that show MCP prompts (for example as slash commands) get these ready-made workflows:
+
+- `character_with_walk_cycle` makes a pixel-art or 2D character and animates it with a walk cycle.
+- `tileset_for_level` makes a tileset for a level theme.
+- `pixel_vfx` makes a looping VFX and turns it into 16, 32 or 64 pixel frames.
+- `psx_model` makes a PS1-style low-poly 3D character or prop.
+- `game_music` makes a music track for a scene.
+- `export_for_engine` gets the files and import steps for Unity, Unreal, Godot, GameMaker or plain downloads.
+
+## Resources
+
+- `spritefy://guides/workflow` explains how to generate, wait and export, and what each export file role means.
+- `spritefy://reference/asset-types` lists asset kinds and output modes.
+- `spritefy://reference/animation-presets` lists the ready-made character animations.
+- `spritefy://reference/generation-capabilities` lists every generation the server offers.
+
 ## Example prompts
 
 ```text

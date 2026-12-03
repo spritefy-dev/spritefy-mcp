@@ -5,11 +5,143 @@
   "cloudEndpoint": "https://mcp.spritefy.com/mcp",
   "description": "Make game assets from your AI app: sprites and sprite animations, tilesets, UI, backgrounds, 3D models, VFX, music and voice, then export them for Unity, Unreal, Godot, GameMaker or as plain files.",
   "homepage": "https://spritefy.com/mcp",
-  "icon": "https://spritefy.com/apple-icon.png",
+  "icon": "https://raw.githubusercontent.com/spritefy-dev/spritefy-mcp/main/docs/spritefy-logo.png",
   "identifier": "spritefy-dev-spritefy-mcp",
   "name": "Spritefy",
-  "prompts": [],
-  "resources": [],
+  "prompts": [
+    {
+      "name": "character_with_walk_cycle",
+      "title": "Character with walk cycle",
+      "description": "Make a pixel-art or 2D game character, animate it with a ready-made walk cycle and list the exports.",
+      "arguments": [
+        {
+          "name": "character",
+          "description": "Who the character is, for example 'a knight in blue armor with a round shield'.",
+          "required": true
+        },
+        {
+          "name": "style",
+          "description": "pixel or 2d (default pixel).",
+          "required": false
+        }
+      ]
+    },
+    {
+      "name": "tileset_for_level",
+      "title": "Tileset for a level",
+      "description": "Make a tileset for a game level and list its spritesheet exports.",
+      "arguments": [
+        {
+          "name": "theme",
+          "description": "What the level looks like, for example 'mossy castle dungeon' or 'snowy forest path'.",
+          "required": true
+        },
+        {
+          "name": "style",
+          "description": "pixel or 2d (default pixel).",
+          "required": false
+        }
+      ]
+    },
+    {
+      "name": "pixel_vfx",
+      "title": "Pixel-art VFX",
+      "description": "Make a looping VFX animation and turn it into a pixel-art spritesheet with exact 16, 32 or 64 pixel frames.",
+      "arguments": [
+        {
+          "name": "effect",
+          "description": "The effect, for example 'fireball', 'healing sparkles' or 'blue portal'.",
+          "required": true
+        },
+        {
+          "name": "pixelSize",
+          "description": "Frame size in pixels: 16, 32 or 64 (default 32).",
+          "required": false
+        }
+      ]
+    },
+    {
+      "name": "psx_model",
+      "title": "PS1-style 3D model",
+      "description": "Make a PS1-style low-poly 3D character (rigged) or prop and list the model files.",
+      "arguments": [
+        {
+          "name": "description",
+          "description": "What to make, for example 'a night guard in a raincoat' or 'a rusty oil barrel'.",
+          "required": true
+        },
+        {
+          "name": "kind",
+          "description": "character or prop (default prop).",
+          "required": false
+        }
+      ]
+    },
+    {
+      "name": "game_music",
+      "title": "Game music",
+      "description": "Make a music track for a game scene and return the audio file.",
+      "arguments": [
+        {
+          "name": "scene",
+          "description": "Where the music plays and how it should feel, for example 'calm village at night, soft flute'.",
+          "required": true
+        },
+        {
+          "name": "seconds",
+          "description": "Length in seconds. Leave empty for the default length.",
+          "required": false
+        }
+      ]
+    },
+    {
+      "name": "export_for_engine",
+      "title": "Export for a game engine",
+      "description": "Get the files and import steps for a Spritefy asset in Unity, Unreal, Godot, GameMaker or as plain files.",
+      "arguments": [
+        {
+          "name": "assetId",
+          "description": "The Spritefy asset id.",
+          "required": true
+        },
+        {
+          "name": "engine",
+          "description": "unity, unreal, godot, gamemaker or generic.",
+          "required": true
+        }
+      ]
+    }
+  ],
+  "resources": [
+    {
+      "name": "workflow-guide",
+      "title": "Generate and export workflow",
+      "uri": "spritefy://guides/workflow",
+      "description": "How to generate an asset, wait for it, export it for an engine, and what each export file role means.",
+      "mimeType": "text/markdown"
+    },
+    {
+      "name": "asset-types",
+      "title": "Asset types",
+      "uri": "spritefy://reference/asset-types",
+      "description": "Asset kinds, aliases and output modes (pixel, 2d, 3d) that the generation tools accept.",
+      "mimeType": "application/json"
+    },
+    {
+      "name": "animation-presets",
+      "title": "Animation presets",
+      "uri": "spritefy://reference/animation-presets",
+      "description": "Ready-made character animations (walk, run, attacks, four-legged gaits) with frame counts and directions.",
+      "mimeType": "application/json"
+    },
+    {
+      "name": "generation-capabilities",
+      "title": "Generation capabilities",
+      "uri": "spritefy://reference/generation-capabilities",
+      "description": "Every visual, animation and audio generation Spritefy offers through MCP.",
+      "mimeType": "application/json"
+    }
+  ],
   "tags": [
     "game-assets",
     "pixel-art",
@@ -30,43 +162,54 @@
       "name": "list_asset_types",
       "description": "List Spritefy asset kinds, aliases, output modes, and storage types understood by MCP.",
       "inputSchema": {
-        "$schema": "http://json-schema.org/draft-07/schema#",
         "type": "object",
-        "properties": {}
-      }
-    },
-    {
-      "name": "list_generation_capabilities",
-      "description": "List high-level Spritefy generation capabilities exposed through MCP.",
-      "inputSchema": {
-        "$schema": "http://json-schema.org/draft-07/schema#",
-        "type": "object",
-        "properties": {}
+        "properties": {},
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "execution": {
+        "taskSupport": "forbidden"
       }
     },
     {
       "name": "list_animation_presets",
       "description": "List ready-made 2D/pixel character animations (walk, run, sword slash, death, four-legged gallop, ...) for generate_animation_asset's animationPreset. Presets with a pose guide send Quaternius mannequin or animal poses per frame, seen from the character's own perspective and facing direction.",
       "inputSchema": {
-        "$schema": "http://json-schema.org/draft-07/schema#",
         "type": "object",
-        "properties": {}
+        "properties": {},
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "list_generation_capabilities",
+      "description": "List high-level Spritefy generation capabilities exposed through MCP.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "execution": {
+        "taskSupport": "forbidden"
       }
     },
     {
       "name": "list_spritefy_actions",
       "description": "List Convex app actions exposed by this MCP server.",
       "inputSchema": {
-        "$schema": "http://json-schema.org/draft-07/schema#",
         "type": "object",
-        "properties": {}
+        "properties": {},
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "execution": {
+        "taskSupport": "forbidden"
       }
     },
     {
       "name": "call_spritefy_action",
       "description": "Call an allowed Spritefy Convex query, mutation, or action by path.",
       "inputSchema": {
-        "$schema": "http://json-schema.org/draft-07/schema#",
         "type": "object",
         "properties": {
           "args": {
@@ -94,14 +237,17 @@
         "required": [
           "path",
           "type"
-        ]
+        ],
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "execution": {
+        "taskSupport": "forbidden"
       }
     },
     {
       "name": "list_asset_library",
       "description": "Return the authenticated user's Spritefy library assets with MCP-normalized preview, file, model, audio, and edit URLs.",
       "inputSchema": {
-        "$schema": "http://json-schema.org/draft-07/schema#",
         "type": "object",
         "properties": {
           "format": {
@@ -120,14 +266,17 @@
             "exclusiveMinimum": 0,
             "maximum": 200
           }
-        }
+        },
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "execution": {
+        "taskSupport": "forbidden"
       }
     },
     {
       "name": "get_asset",
-      "description": "Fetch one Spritefy asset and return MCP-normalized preview, file, model, audio, material, and edit URLs.",
+      "description": "Fetch one Spritefy asset and return MCP-normalized preview, file, model, audio, material, and edit URLs. Download files from the links in exports: they are valid for one hour and carry Spritefy's AI marking and Content Credential. Use urls only as references for other tools.",
       "inputSchema": {
-        "$schema": "http://json-schema.org/draft-07/schema#",
         "type": "object",
         "properties": {
           "assetId": {
@@ -140,14 +289,17 @@
         },
         "required": [
           "assetId"
-        ]
+        ],
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "execution": {
+        "taskSupport": "forbidden"
       }
     },
     {
       "name": "get_asset_export_manifest",
       "description": "Fetch one Spritefy asset and return a portable export manifest for every known downloadable export, including models, GIFs, spritesheets, videos, audio, material maps, and engine metadata.",
       "inputSchema": {
-        "$schema": "http://json-schema.org/draft-07/schema#",
         "type": "object",
         "properties": {
           "assetId": {
@@ -171,14 +323,17 @@
         },
         "required": [
           "assetId"
-        ]
+        ],
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "execution": {
+        "taskSupport": "forbidden"
       }
     },
     {
       "name": "list_asset_exports",
-      "description": "Fetch one Spritefy asset and return a flat list of every known exportable file URL, including models, GIFs, spritesheets, videos, audio, material maps, and metadata files.",
+      "description": "Fetch one Spritefy asset and return a flat list of every known exportable file URL, including models, GIFs, spritesheets, videos, audio, material maps, and metadata files. Links to files stored by Spritefy are valid for one hour.",
       "inputSchema": {
-        "$schema": "http://json-schema.org/draft-07/schema#",
         "type": "object",
         "properties": {
           "assetId": {
@@ -202,57 +357,71 @@
         },
         "required": [
           "assetId"
-        ]
+        ],
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "execution": {
+        "taskSupport": "forbidden"
       }
     },
     {
       "name": "pixelate_vfx_export",
       "description": "Create a nearest-neighbor PNG VFX spritesheet with exact 16, 32, or 64 pixel frames. Use assetId for a Spritefy library VFX asset; sourceUrl is limited to public Spritefy-hosted PNGs.",
       "inputSchema": {
-        "$schema": "http://json-schema.org/draft-07/schema#",
         "type": "object",
         "properties": {
           "assetId": {
-            "type": "string",
-            "description": "Spritefy VFX asset id. Provide this or sourceUrl, not both."
+            "description": "Spritefy VFX asset id. Provide this or sourceUrl, not both.",
+            "type": "string"
           },
           "columns": {
+            "description": "Spritesheet columns. Asset metadata is used when available.",
             "type": "integer",
             "minimum": 1,
-            "maximum": 16,
-            "description": "Spritesheet columns. Asset metadata is used when available."
+            "maximum": 16
           },
           "pixelSize": {
-            "type": "number",
-            "enum": [
-              16,
-              32,
-              64
+            "anyOf": [
+              {
+                "type": "number",
+                "const": 16
+              },
+              {
+                "type": "number",
+                "const": 32
+              },
+              {
+                "type": "number",
+                "const": 64
+              }
             ],
             "description": "Exact width and height of every output frame in pixels."
           },
           "rows": {
+            "description": "Spritesheet rows. Asset metadata is used when available.",
             "type": "integer",
             "minimum": 1,
-            "maximum": 16,
-            "description": "Spritesheet rows. Asset metadata is used when available."
+            "maximum": 16
           },
           "sourceUrl": {
+            "description": "Public HTTPS PNG on spritefy.com or a Spritefy subdomain. Provide this or assetId, not both.",
             "type": "string",
-            "format": "uri",
-            "description": "Public HTTPS PNG on spritefy.com or a Spritefy subdomain. Provide this or assetId, not both."
+            "format": "uri"
           }
         },
         "required": [
           "pixelSize"
-        ]
+        ],
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "execution": {
+        "taskSupport": "forbidden"
       }
     },
     {
       "name": "get_generation_result",
       "description": "Fetch a generation job and, when it has an assetId, return the MCP-normalized generated asset too.",
       "inputSchema": {
-        "$schema": "http://json-schema.org/draft-07/schema#",
         "type": "object",
         "properties": {
           "generationId": {
@@ -269,36 +438,45 @@
         },
         "required": [
           "generationId"
-        ]
+        ],
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "execution": {
+        "taskSupport": "forbidden"
       }
     },
     {
       "name": "list_voice_profiles",
       "description": "List reusable Spritefy voice profiles for a game or the active default game.",
       "inputSchema": {
-        "$schema": "http://json-schema.org/draft-07/schema#",
         "type": "object",
         "properties": {
           "gameId": {
             "type": "string"
           }
-        }
+        },
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "execution": {
+        "taskSupport": "forbidden"
       }
     },
     {
       "name": "list_palettes",
       "description": "List palettes in the current Spritefy workspace.",
       "inputSchema": {
-        "$schema": "http://json-schema.org/draft-07/schema#",
         "type": "object",
-        "properties": {}
+        "properties": {},
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "execution": {
+        "taskSupport": "forbidden"
       }
     },
     {
       "name": "create_palette",
       "description": "Create a reusable Spritefy color palette.",
       "inputSchema": {
-        "$schema": "http://json-schema.org/draft-07/schema#",
         "type": "object",
         "properties": {
           "colors": {
@@ -313,23 +491,29 @@
         },
         "required": [
           "name"
-        ]
+        ],
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "execution": {
+        "taskSupport": "forbidden"
       }
     },
     {
       "name": "get_active_workspace",
       "description": "Get the current Spritefy workspace.",
       "inputSchema": {
-        "$schema": "http://json-schema.org/draft-07/schema#",
         "type": "object",
-        "properties": {}
+        "properties": {},
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "execution": {
+        "taskSupport": "forbidden"
       }
     },
     {
       "name": "list_games",
       "description": "List Spritefy games in the current workspace.",
       "inputSchema": {
-        "$schema": "http://json-schema.org/draft-07/schema#",
         "type": "object",
         "properties": {
           "status": {
@@ -339,14 +523,17 @@
               "archived"
             ]
           }
-        }
+        },
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "execution": {
+        "taskSupport": "forbidden"
       }
     },
     {
       "name": "create_game",
       "description": "Create a Spritefy game. Always provide the game's genre and whether it is 2D, 3D, or pixel art.",
       "inputSchema": {
-        "$schema": "http://json-schema.org/draft-07/schema#",
         "type": "object",
         "properties": {
           "artStyle": {
@@ -390,14 +577,17 @@
           "artStyle",
           "genre",
           "name"
-        ]
+        ],
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "execution": {
+        "taskSupport": "forbidden"
       }
     },
     {
       "name": "edit_game",
       "description": "Edit a Spritefy game. Always restate the game's genre and whether it is 2D, 3D, or pixel art.",
       "inputSchema": {
-        "$schema": "http://json-schema.org/draft-07/schema#",
         "type": "object",
         "properties": {
           "artStyle": {
@@ -451,14 +641,17 @@
           "artStyle",
           "gameId",
           "genre"
-        ]
+        ],
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "execution": {
+        "taskSupport": "forbidden"
       }
     },
     {
       "name": "list_projects",
       "description": "List projects for a Spritefy game.",
       "inputSchema": {
-        "$schema": "http://json-schema.org/draft-07/schema#",
         "type": "object",
         "properties": {
           "gameId": {
@@ -474,14 +667,17 @@
         },
         "required": [
           "gameId"
-        ]
+        ],
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "execution": {
+        "taskSupport": "forbidden"
       }
     },
     {
       "name": "create_project",
       "description": "Create a project in a Spritefy game.",
       "inputSchema": {
-        "$schema": "http://json-schema.org/draft-07/schema#",
         "type": "object",
         "properties": {
           "description": {
@@ -497,23 +693,29 @@
         "required": [
           "gameId",
           "name"
-        ]
+        ],
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "execution": {
+        "taskSupport": "forbidden"
       }
     },
     {
       "name": "generate_asset_upload_url",
       "description": "Create a Convex storage upload URL for uploading a Spritefy asset file.",
       "inputSchema": {
-        "$schema": "http://json-schema.org/draft-07/schema#",
         "type": "object",
-        "properties": {}
+        "properties": {},
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "execution": {
+        "taskSupport": "forbidden"
       }
     },
     {
       "name": "create_uploaded_asset",
       "description": "Create a Spritefy asset from a file that was already uploaded to Convex storage.",
       "inputSchema": {
-        "$schema": "http://json-schema.org/draft-07/schema#",
         "type": "object",
         "properties": {
           "gameId": {
@@ -567,14 +769,17 @@
           "storageId",
           "type",
           "uploadKind"
-        ]
+        ],
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "execution": {
+        "taskSupport": "forbidden"
       }
     },
     {
       "name": "create_asset",
       "description": "Create a Spritefy asset record that points at an existing image/file URL.",
       "inputSchema": {
-        "$schema": "http://json-schema.org/draft-07/schema#",
         "type": "object",
         "properties": {
           "description": {
@@ -619,14 +824,17 @@
           "name",
           "projectId",
           "type"
-        ]
+        ],
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "execution": {
+        "taskSupport": "forbidden"
       }
     },
     {
       "name": "set_asset_favorite",
       "description": "Favorite or unfavorite an asset.",
       "inputSchema": {
-        "$schema": "http://json-schema.org/draft-07/schema#",
         "type": "object",
         "properties": {
           "assetId": {
@@ -639,14 +847,17 @@
         "required": [
           "assetId",
           "isFavorite"
-        ]
+        ],
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "execution": {
+        "taskSupport": "forbidden"
       }
     },
     {
       "name": "update_asset_name",
       "description": "Rename an asset.",
       "inputSchema": {
-        "$schema": "http://json-schema.org/draft-07/schema#",
         "type": "object",
         "properties": {
           "assetId": {
@@ -659,14 +870,17 @@
         "required": [
           "assetId",
           "name"
-        ]
+        ],
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "execution": {
+        "taskSupport": "forbidden"
       }
     },
     {
       "name": "archive_assets",
       "description": "Archive multiple assets.",
       "inputSchema": {
-        "$schema": "http://json-schema.org/draft-07/schema#",
         "type": "object",
         "properties": {
           "assetIds": {
@@ -678,14 +892,17 @@
         },
         "required": [
           "assetIds"
-        ]
+        ],
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "execution": {
+        "taskSupport": "forbidden"
       }
     },
     {
       "name": "delete_assets",
       "description": "Permanently delete multiple assets.",
       "inputSchema": {
-        "$schema": "http://json-schema.org/draft-07/schema#",
         "type": "object",
         "properties": {
           "assetIds": {
@@ -697,14 +914,17 @@
         },
         "required": [
           "assetIds"
-        ]
+        ],
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "execution": {
+        "taskSupport": "forbidden"
       }
     },
     {
       "name": "create_public_share_link",
       "description": "Create or update a public share link for an asset.",
       "inputSchema": {
-        "$schema": "http://json-schema.org/draft-07/schema#",
         "type": "object",
         "properties": {
           "allowDownload": {
@@ -720,14 +940,17 @@
         },
         "required": [
           "assetId"
-        ]
+        ],
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "execution": {
+        "taskSupport": "forbidden"
       }
     },
     {
       "name": "list_project_assets",
       "description": "List assets in a Spritefy project, optionally filtered by type or status.",
       "inputSchema": {
-        "$schema": "http://json-schema.org/draft-07/schema#",
         "type": "object",
         "properties": {
           "projectId": {
@@ -761,14 +984,17 @@
         },
         "required": [
           "projectId"
-        ]
+        ],
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "execution": {
+        "taskSupport": "forbidden"
       }
     },
     {
       "name": "generate_visual_asset",
       "description": "Generate a Spritefy visual asset such as a 3D object, character, material, tile, UI element, or background. Set modelStyle psx for PS1-style low-poly 3D characters (rigged) or props.",
       "inputSchema": {
-        "$schema": "http://json-schema.org/draft-07/schema#",
         "type": "object",
         "properties": {
           "connectedTerrainImageUrl": {
@@ -863,14 +1089,17 @@
         "required": [
           "kind",
           "prompt"
-        ]
+        ],
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "execution": {
+        "taskSupport": "forbidden"
       }
     },
     {
       "name": "generate_audio_asset",
       "description": "Generate Spritefy music or voice speech. For voice, provide the exact spoken words in text or speechText; prompt is treated as spoken text when those fields are omitted.",
       "inputSchema": {
-        "$schema": "http://json-schema.org/draft-07/schema#",
         "type": "object",
         "properties": {
           "duration": {
@@ -920,14 +1149,17 @@
         "required": [
           "kind",
           "prompt"
-        ]
+        ],
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "execution": {
+        "taskSupport": "forbidden"
       }
     },
     {
       "name": "create_voice_profile",
       "description": "Create a reusable Spritefy character voice profile from a text description.",
       "inputSchema": {
-        "$schema": "http://json-schema.org/draft-07/schema#",
         "type": "object",
         "properties": {
           "gameId": {
@@ -948,18 +1180,68 @@
         },
         "required": [
           "prompt"
-        ]
+        ],
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "execution": {
+        "taskSupport": "forbidden"
       }
     },
     {
       "name": "generate_animation_asset",
-      "description": "Generate Spritefy animation or VFX assets.",
+      "description": "Generate Spritefy animation or VFX assets. For 2D/pixel characters pass sourceAssetId, sourceImageUrl and an animationPreset from list_animation_presets for clean walk/run/attack cycles. Presets are for characters only; other assets (tiles, items, backgrounds) use a written prompt.",
       "inputSchema": {
-        "$schema": "http://json-schema.org/draft-07/schema#",
         "type": "object",
         "properties": {
+          "animationPreset": {
+            "description": "Ready-made 2D/pixel animation id from list_animation_presets. Sets motion, frame count and loop, and adds a per-frame pose guide.",
+            "type": "string",
+            "enum": [
+              "biped-idle",
+              "biped-walk",
+              "biped-run",
+              "biped-jog",
+              "biped-sneak",
+              "biped-jump",
+              "biped-roll",
+              "biped-climb",
+              "biped-sword-slash",
+              "biped-sword-combo",
+              "biped-punch",
+              "biped-block",
+              "biped-cast",
+              "biped-shoot",
+              "biped-throw",
+              "biped-hit",
+              "biped-knockback",
+              "biped-death",
+              "biped-interact",
+              "biped-pick-up",
+              "biped-open-chest",
+              "biped-drink",
+              "biped-chop",
+              "biped-dance",
+              "biped-zombie-walk",
+              "quadruped-idle",
+              "quadruped-walk",
+              "quadruped-trot",
+              "quadruped-run",
+              "quadruped-jump",
+              "quadruped-bite",
+              "quadruped-claw",
+              "quadruped-howl",
+              "quadruped-hit",
+              "quadruped-death",
+              "quadruped-eat",
+              "quadruped-sit"
+            ]
+          },
+          "direction": {
+            "description": "Facing of the character in the clip: front, back, left, right, front-left, front-right, back-left or back-right (default front).",
+            "type": "string"
+          },
           "duration": {
-            "description": "Duration in seconds.",
+            "description": "Duration in seconds. Ignored when animationPreset is set.",
             "type": "number",
             "exclusiveMinimum": 0
           },
@@ -999,20 +1281,40 @@
             "additionalProperties": {}
           },
           "prompt": {
+            "description": "Motion description. Required without animationPreset, ignored with one (the preset says what to do).",
             "type": "string"
+          },
+          "quadrupedRig": {
+            "description": "Four-legged presets: husky for pawed animals (default), horse for hooved animals.",
+            "type": "string",
+            "enum": [
+              "husky",
+              "horse"
+            ]
+          },
+          "sourceAssetId": {
+            "description": "Spritefy asset to animate. Presets need it: it must be a character, and its perspective (flat, isometric, top-down) sets the pose guide camera.",
+            "type": "string"
+          },
+          "sourceImageUrl": {
+            "description": "Image of the 2D/pixel asset to animate, already facing `direction` (one cell of a direction sheet). Defaults to the source asset's preview. Same as params.imageUrl.",
+            "type": "string",
+            "format": "uri"
           }
         },
         "required": [
-          "kind",
-          "prompt"
-        ]
+          "kind"
+        ],
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "execution": {
+        "taskSupport": "forbidden"
       }
     },
     {
       "name": "generate_asset",
       "description": "Compatibility wrapper. Prefer generate_visual_asset, generate_audio_asset, create_voice_profile, or generate_animation_asset.",
       "inputSchema": {
-        "$schema": "http://json-schema.org/draft-07/schema#",
         "type": "object",
         "properties": {
           "duration": {
@@ -1080,14 +1382,17 @@
         "required": [
           "kind",
           "prompt"
-        ]
+        ],
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "execution": {
+        "taskSupport": "forbidden"
       }
     },
     {
       "name": "list_recent_generations",
       "description": "List recent Spritefy generation jobs for the authenticated user.",
       "inputSchema": {
-        "$schema": "http://json-schema.org/draft-07/schema#",
         "type": "object",
         "properties": {
           "limit": {
@@ -1103,14 +1408,17 @@
               "sound"
             ]
           }
-        }
+        },
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "execution": {
+        "taskSupport": "forbidden"
       }
     },
     {
       "name": "get_generation",
       "description": "Get one generation job by id.",
       "inputSchema": {
-        "$schema": "http://json-schema.org/draft-07/schema#",
         "type": "object",
         "properties": {
           "generationId": {
@@ -1119,14 +1427,17 @@
         },
         "required": [
           "generationId"
-        ]
+        ],
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "execution": {
+        "taskSupport": "forbidden"
       }
     },
     {
       "name": "cancel_generation",
       "description": "Cancel a queued or running generation job.",
       "inputSchema": {
-        "$schema": "http://json-schema.org/draft-07/schema#",
         "type": "object",
         "properties": {
           "generationId": {
@@ -1135,9 +1446,13 @@
         },
         "required": [
           "generationId"
-        ]
+        ],
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "execution": {
+        "taskSupport": "forbidden"
       }
     }
   ],
-  "version": "1.1.0"
+  "version": "1.2.0"
 }
