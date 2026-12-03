@@ -1,0 +1,30 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "com.spritefy/spritefy",
+  "title": "Spritefy",
+  "description": "Generate sprites, animations, tilesets, 3D models, VFX and game audio, and export them.",
+  "version": "1.1.0",
+  "websiteUrl": "https://spritefy.com/mcp",
+  "icons": [
+    {
+      "src": "https://spritefy.com/apple-icon.png",
+      "mimeType": "image/png",
+      "sizes": ["180x180"]
+    }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://mcp.spritefy.com/mcp",
+      "headers": [
+        {
+          "name": "x-spritefy-mcp-key",
+          "description": "Only for clients that cannot sign in with OAuth: a Spritefy MCP API key from https://spritefy.com/mcp.",
+          "isRequired": false,
+          "isSecret": true,
+          "placeholder": "sfy_live_..."
+        }
+      ]
+    }
+  ]
+}
