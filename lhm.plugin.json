@@ -1,0 +1,1143 @@
+{
+  "author": "Spritefy",
+  "authorUrl": "https://spritefy.com",
+  "category": "media-generate",
+  "cloudEndpoint": "https://mcp.spritefy.com/mcp",
+  "description": "Make game assets from your AI app: sprites and sprite animations, tilesets, UI, backgrounds, 3D models, VFX, music and voice, then export them for Unity, Unreal, Godot, GameMaker or as plain files.",
+  "homepage": "https://spritefy.com/mcp",
+  "icon": "https://spritefy.com/apple-icon.png",
+  "identifier": "spritefy-dev-spritefy-mcp",
+  "name": "Spritefy",
+  "prompts": [],
+  "resources": [],
+  "tags": [
+    "game-assets",
+    "pixel-art",
+    "sprites",
+    "sprite-sheet",
+    "animation",
+    "tileset",
+    "3d-models",
+    "vfx",
+    "game-audio",
+    "gamedev",
+    "unity",
+    "godot",
+    "unreal"
+  ],
+  "tools": [
+    {
+      "name": "list_asset_types",
+      "description": "List Spritefy asset kinds, aliases, output modes, and storage types understood by MCP.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {}
+      }
+    },
+    {
+      "name": "list_generation_capabilities",
+      "description": "List high-level Spritefy generation capabilities exposed through MCP.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {}
+      }
+    },
+    {
+      "name": "list_animation_presets",
+      "description": "List ready-made 2D/pixel character animations (walk, run, sword slash, death, four-legged gallop, ...) for generate_animation_asset's animationPreset. Presets with a pose guide send Quaternius mannequin or animal poses per frame, seen from the character's own perspective and facing direction.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {}
+      }
+    },
+    {
+      "name": "list_spritefy_actions",
+      "description": "List Convex app actions exposed by this MCP server.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {}
+      }
+    },
+    {
+      "name": "call_spritefy_action",
+      "description": "Call an allowed Spritefy Convex query, mutation, or action by path.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "args": {
+            "description": "Convex function args.",
+            "type": "object",
+            "propertyNames": {
+              "type": "string"
+            },
+            "additionalProperties": {}
+          },
+          "path": {
+            "type": "string",
+            "description": "Convex function path, for example assets:listForLibrary."
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "query",
+              "mutation",
+              "action"
+            ],
+            "description": "Convex function type."
+          }
+        },
+        "required": [
+          "path",
+          "type"
+        ]
+      }
+    },
+    {
+      "name": "list_asset_library",
+      "description": "Return the authenticated user's Spritefy library assets with MCP-normalized preview, file, model, audio, and edit URLs.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "format": {
+            "default": "mcp",
+            "type": "string",
+            "enum": [
+              "mcp",
+              "raw"
+            ]
+          },
+          "gameId": {
+            "type": "string"
+          },
+          "limit": {
+            "type": "integer",
+            "exclusiveMinimum": 0,
+            "maximum": 200
+          }
+        }
+      }
+    },
+    {
+      "name": "get_asset",
+      "description": "Fetch one Spritefy asset and return MCP-normalized preview, file, model, audio, material, and edit URLs.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "assetId": {
+            "type": "string"
+          },
+          "includeRaw": {
+            "default": false,
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "assetId"
+        ]
+      }
+    },
+    {
+      "name": "get_asset_export_manifest",
+      "description": "Fetch one Spritefy asset and return a portable export manifest for every known downloadable export, including models, GIFs, spritesheets, videos, audio, material maps, and engine metadata.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "assetId": {
+            "type": "string"
+          },
+          "engine": {
+            "default": "generic",
+            "type": "string",
+            "enum": [
+              "gamemaker",
+              "generic",
+              "godot",
+              "unity",
+              "unreal"
+            ]
+          },
+          "includeRawMetadata": {
+            "default": false,
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "assetId"
+        ]
+      }
+    },
+    {
+      "name": "list_asset_exports",
+      "description": "Fetch one Spritefy asset and return a flat list of every known exportable file URL, including models, GIFs, spritesheets, videos, audio, material maps, and metadata files.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "assetId": {
+            "type": "string"
+          },
+          "engine": {
+            "default": "generic",
+            "type": "string",
+            "enum": [
+              "gamemaker",
+              "generic",
+              "godot",
+              "unity",
+              "unreal"
+            ]
+          },
+          "includeManifest": {
+            "default": false,
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "assetId"
+        ]
+      }
+    },
+    {
+      "name": "pixelate_vfx_export",
+      "description": "Create a nearest-neighbor PNG VFX spritesheet with exact 16, 32, or 64 pixel frames. Use assetId for a Spritefy library VFX asset; sourceUrl is limited to public Spritefy-hosted PNGs.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "assetId": {
+            "type": "string",
+            "description": "Spritefy VFX asset id. Provide this or sourceUrl, not both."
+          },
+          "columns": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 16,
+            "description": "Spritesheet columns. Asset metadata is used when available."
+          },
+          "pixelSize": {
+            "type": "number",
+            "enum": [
+              16,
+              32,
+              64
+            ],
+            "description": "Exact width and height of every output frame in pixels."
+          },
+          "rows": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 16,
+            "description": "Spritesheet rows. Asset metadata is used when available."
+          },
+          "sourceUrl": {
+            "type": "string",
+            "format": "uri",
+            "description": "Public HTTPS PNG on spritefy.com or a Spritefy subdomain. Provide this or assetId, not both."
+          }
+        },
+        "required": [
+          "pixelSize"
+        ]
+      }
+    },
+    {
+      "name": "get_generation_result",
+      "description": "Fetch a generation job and, when it has an assetId, return the MCP-normalized generated asset too.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "generationId": {
+            "type": "string"
+          },
+          "includeAsset": {
+            "default": true,
+            "type": "boolean"
+          },
+          "includeRaw": {
+            "default": false,
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "generationId"
+        ]
+      }
+    },
+    {
+      "name": "list_voice_profiles",
+      "description": "List reusable Spritefy voice profiles for a game or the active default game.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "gameId": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    {
+      "name": "list_palettes",
+      "description": "List palettes in the current Spritefy workspace.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {}
+      }
+    },
+    {
+      "name": "create_palette",
+      "description": "Create a reusable Spritefy color palette.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "colors": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "name": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "name"
+        ]
+      }
+    },
+    {
+      "name": "get_active_workspace",
+      "description": "Get the current Spritefy workspace.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {}
+      }
+    },
+    {
+      "name": "list_games",
+      "description": "List Spritefy games in the current workspace.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "active",
+              "archived"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "name": "create_game",
+      "description": "Create a Spritefy game. Always provide the game's genre and whether it is 2D, 3D, or pixel art.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "artStyle": {
+            "type": "string",
+            "enum": [
+              "2d",
+              "3d",
+              "pixelart"
+            ],
+            "description": "Visual game style: 2d, 3d, or pixelart."
+          },
+          "description": {
+            "type": "string"
+          },
+          "genre": {
+            "type": "string",
+            "enum": [
+              "platformer",
+              "adventure",
+              "arcade",
+              "rpg",
+              "puzzle",
+              "shooter",
+              "cozy",
+              "custom"
+            ],
+            "description": "Game genre, such as platformer, adventure, rpg, or shooter."
+          },
+          "imageUrl": {
+            "type": "string",
+            "format": "uri"
+          },
+          "name": {
+            "type": "string"
+          },
+          "slug": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "artStyle",
+          "genre",
+          "name"
+        ]
+      }
+    },
+    {
+      "name": "edit_game",
+      "description": "Edit a Spritefy game. Always restate the game's genre and whether it is 2D, 3D, or pixel art.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "artStyle": {
+            "type": "string",
+            "enum": [
+              "2d",
+              "3d",
+              "pixelart"
+            ],
+            "description": "Visual game style: 2d, 3d, or pixelart. Always include this when editing a game."
+          },
+          "description": {
+            "type": "string"
+          },
+          "gameId": {
+            "type": "string"
+          },
+          "genre": {
+            "type": "string",
+            "enum": [
+              "platformer",
+              "adventure",
+              "arcade",
+              "rpg",
+              "puzzle",
+              "shooter",
+              "cozy",
+              "custom"
+            ],
+            "description": "Game genre. Always include this when editing a game."
+          },
+          "imageUrl": {
+            "type": "string",
+            "format": "uri"
+          },
+          "name": {
+            "type": "string"
+          },
+          "slug": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "active",
+              "archived"
+            ]
+          }
+        },
+        "required": [
+          "artStyle",
+          "gameId",
+          "genre"
+        ]
+      }
+    },
+    {
+      "name": "list_projects",
+      "description": "List projects for a Spritefy game.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "gameId": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "active",
+              "archived"
+            ]
+          }
+        },
+        "required": [
+          "gameId"
+        ]
+      }
+    },
+    {
+      "name": "create_project",
+      "description": "Create a project in a Spritefy game.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "description": {
+            "type": "string"
+          },
+          "gameId": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "gameId",
+          "name"
+        ]
+      }
+    },
+    {
+      "name": "generate_asset_upload_url",
+      "description": "Create a Convex storage upload URL for uploading a Spritefy asset file.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {}
+      }
+    },
+    {
+      "name": "create_uploaded_asset",
+      "description": "Create a Spritefy asset from a file that was already uploaded to Convex storage.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "gameId": {
+            "type": "string"
+          },
+          "metadata": {
+            "type": "object",
+            "propertyNames": {
+              "type": "string"
+            },
+            "additionalProperties": {}
+          },
+          "name": {
+            "type": "string"
+          },
+          "sizeBytes": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "storageId": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "sprite",
+              "tileset",
+              "background",
+              "item",
+              "animation",
+              "music",
+              "voice",
+              "model"
+            ]
+          },
+          "uploadKind": {
+            "type": "string",
+            "enum": [
+              "obj",
+              "png",
+              "jpeg",
+              "mp3",
+              "wav"
+            ]
+          }
+        },
+        "required": [
+          "name",
+          "sizeBytes",
+          "storageId",
+          "type",
+          "uploadKind"
+        ]
+      }
+    },
+    {
+      "name": "create_asset",
+      "description": "Create a Spritefy asset record that points at an existing image/file URL.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "description": {
+            "type": "string"
+          },
+          "fileUrl": {
+            "type": "string",
+            "format": "uri"
+          },
+          "imageUrl": {
+            "type": "string",
+            "format": "uri"
+          },
+          "metadata": {
+            "type": "object",
+            "propertyNames": {
+              "type": "string"
+            },
+            "additionalProperties": {}
+          },
+          "name": {
+            "type": "string"
+          },
+          "projectId": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "sprite",
+              "tileset",
+              "background",
+              "item",
+              "animation",
+              "music",
+              "voice",
+              "model"
+            ]
+          }
+        },
+        "required": [
+          "name",
+          "projectId",
+          "type"
+        ]
+      }
+    },
+    {
+      "name": "set_asset_favorite",
+      "description": "Favorite or unfavorite an asset.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "assetId": {
+            "type": "string"
+          },
+          "isFavorite": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "assetId",
+          "isFavorite"
+        ]
+      }
+    },
+    {
+      "name": "update_asset_name",
+      "description": "Rename an asset.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "assetId": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "assetId",
+          "name"
+        ]
+      }
+    },
+    {
+      "name": "archive_assets",
+      "description": "Archive multiple assets.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "assetIds": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "assetIds"
+        ]
+      }
+    },
+    {
+      "name": "delete_assets",
+      "description": "Permanently delete multiple assets.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "assetIds": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "assetIds"
+        ]
+      }
+    },
+    {
+      "name": "create_public_share_link",
+      "description": "Create or update a public share link for an asset.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "allowDownload": {
+            "default": true,
+            "type": "boolean"
+          },
+          "assetId": {
+            "type": "string"
+          },
+          "expiresAt": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "assetId"
+        ]
+      }
+    },
+    {
+      "name": "list_project_assets",
+      "description": "List assets in a Spritefy project, optionally filtered by type or status.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "projectId": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "draft",
+              "generating",
+              "ready",
+              "failed",
+              "canceled",
+              "archived"
+            ]
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "sprite",
+              "tileset",
+              "background",
+              "item",
+              "animation",
+              "music",
+              "sfx",
+              "voice",
+              "model"
+            ]
+          }
+        },
+        "required": [
+          "projectId"
+        ]
+      }
+    },
+    {
+      "name": "generate_visual_asset",
+      "description": "Generate a Spritefy visual asset such as a 3D object, character, material, tile, UI element, or background. Set modelStyle psx for PS1-style low-poly 3D characters (rigged) or props.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "connectedTerrainImageUrl": {
+            "description": "For transition tiles, the existing/base terrain image URL.",
+            "type": "string",
+            "format": "uri"
+          },
+          "gameId": {
+            "type": "string"
+          },
+          "heightMeters": {
+            "description": "PSX characters only: body height in metres.",
+            "type": "number",
+            "minimum": 0.5,
+            "maximum": 2.5
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "background",
+              "character",
+              "item",
+              "material",
+              "object",
+              "prop",
+              "tile",
+              "tileset",
+              "ui"
+            ],
+            "description": "Use prop for a generic object. object and tile are accepted aliases."
+          },
+          "layoutGuideStorageId": {
+            "type": "string"
+          },
+          "metadata": {
+            "type": "object",
+            "propertyNames": {
+              "type": "string"
+            },
+            "additionalProperties": {}
+          },
+          "modelStyle": {
+            "description": "psx: PS1-style low-poly 3D model. With kind character a rigged person on one of five bodies, with kind prop an object built from simple shapes.",
+            "type": "string",
+            "enum": [
+              "psx"
+            ]
+          },
+          "name": {
+            "type": "string"
+          },
+          "outputMode": {
+            "description": "Defaults by kind: most objects are 3d, tiles are pixel, UI/background are 2d.",
+            "type": "string",
+            "enum": [
+              "pixel",
+              "2d",
+              "3d"
+            ]
+          },
+          "params": {
+            "type": "object",
+            "propertyNames": {
+              "type": "string"
+            },
+            "additionalProperties": {}
+          },
+          "prompt": {
+            "type": "string"
+          },
+          "psxBody": {
+            "description": "PSX characters only: kind (child), frau (woman), mann (man, default), dickeFrau (heavy woman), dickerMann (heavy man).",
+            "type": "string",
+            "enum": [
+              "kind",
+              "frau",
+              "mann",
+              "dickeFrau",
+              "dickerMann"
+            ]
+          },
+          "referenceSheetStorageId": {
+            "description": "Optional uploaded reference sheet for pixel/2D character sprite generation.",
+            "type": "string"
+          },
+          "targetTerrainImageUrl": {
+            "description": "For transition tiles, the target terrain image URL.",
+            "type": "string",
+            "format": "uri"
+          }
+        },
+        "required": [
+          "kind",
+          "prompt"
+        ]
+      }
+    },
+    {
+      "name": "generate_audio_asset",
+      "description": "Generate Spritefy music or voice speech. For voice, provide the exact spoken words in text or speechText; prompt is treated as spoken text when those fields are omitted.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "duration": {
+            "description": "Duration in seconds for audio and animation generation.",
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "gameId": {
+            "type": "string"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "music",
+              "voice"
+            ]
+          },
+          "metadata": {
+            "type": "object",
+            "propertyNames": {
+              "type": "string"
+            },
+            "additionalProperties": {}
+          },
+          "name": {
+            "type": "string"
+          },
+          "params": {
+            "type": "object",
+            "propertyNames": {
+              "type": "string"
+            },
+            "additionalProperties": {}
+          },
+          "prompt": {
+            "type": "string"
+          },
+          "speechText": {
+            "description": "For voice only: exact words to synthesize.",
+            "type": "string"
+          },
+          "text": {
+            "description": "For voice only: exact words to synthesize.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "kind",
+          "prompt"
+        ]
+      }
+    },
+    {
+      "name": "create_voice_profile",
+      "description": "Create a reusable Spritefy character voice profile from a text description.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "gameId": {
+            "type": "string"
+          },
+          "language": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "previewText": {
+            "type": "string"
+          },
+          "prompt": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "prompt"
+        ]
+      }
+    },
+    {
+      "name": "generate_animation_asset",
+      "description": "Generate Spritefy animation or VFX assets.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "duration": {
+            "description": "Duration in seconds.",
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "gameId": {
+            "type": "string"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "animation",
+              "vfx"
+            ]
+          },
+          "metadata": {
+            "type": "object",
+            "propertyNames": {
+              "type": "string"
+            },
+            "additionalProperties": {}
+          },
+          "name": {
+            "type": "string"
+          },
+          "outputMode": {
+            "type": "string",
+            "enum": [
+              "pixel",
+              "2d",
+              "3d"
+            ]
+          },
+          "params": {
+            "type": "object",
+            "propertyNames": {
+              "type": "string"
+            },
+            "additionalProperties": {}
+          },
+          "prompt": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "kind",
+          "prompt"
+        ]
+      }
+    },
+    {
+      "name": "generate_asset",
+      "description": "Compatibility wrapper. Prefer generate_visual_asset, generate_audio_asset, create_voice_profile, or generate_animation_asset.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "duration": {
+            "description": "Duration in seconds for audio and animation generation.",
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "gameId": {
+            "type": "string"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "animation",
+              "background",
+              "character",
+              "item",
+              "material",
+              "music",
+              "prop",
+              "tileset",
+              "ui",
+              "vfx",
+              "voice",
+              "voice-profile"
+            ]
+          },
+          "metadata": {
+            "type": "object",
+            "propertyNames": {
+              "type": "string"
+            },
+            "additionalProperties": {}
+          },
+          "name": {
+            "type": "string"
+          },
+          "outputMode": {
+            "type": "string",
+            "enum": [
+              "pixel",
+              "2d",
+              "3d"
+            ]
+          },
+          "params": {
+            "type": "object",
+            "propertyNames": {
+              "type": "string"
+            },
+            "additionalProperties": {}
+          },
+          "prompt": {
+            "type": "string"
+          },
+          "speechText": {
+            "description": "For voice only: exact words to synthesize.",
+            "type": "string"
+          },
+          "text": {
+            "description": "For voice only: exact words to synthesize.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "kind",
+          "prompt"
+        ]
+      }
+    },
+    {
+      "name": "list_recent_generations",
+      "description": "List recent Spritefy generation jobs for the authenticated user.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "limit": {
+            "type": "integer",
+            "exclusiveMinimum": 0,
+            "maximum": 100
+          },
+          "tab": {
+            "type": "string",
+            "enum": [
+              "assets",
+              "animations",
+              "sound"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "name": "get_generation",
+      "description": "Get one generation job by id.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "generationId": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "generationId"
+        ]
+      }
+    },
+    {
+      "name": "cancel_generation",
+      "description": "Cancel a queued or running generation job.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "generationId": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "generationId"
+        ]
+      }
+    }
+  ],
+  "version": "1.1.0"
+}
